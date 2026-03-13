@@ -1,0 +1,158 @@
+:root {
+    --bg-color: #121212;
+    --text-color: #e8e8e8;
+    --header-bg: rgba(18, 18, 18, 0.85);
+    --footer-bg: #0a0a0a;
+    --footer-text: #f0f0f0;
+}
+
+body.dark-mode {
+    --bg-color: #fdfdfd;
+    --text-color: #2c2c2c;
+    --header-bg: rgba(253, 253, 253, 0.85);
+    --footer-bg: #1a1a1a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding-top: 150px;
+    overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Estilo do cabeçalho */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+    padding: 40px 0;
+    transition: padding 0.4s ease-in-out, background-color 0.4s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body.dark-mode header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+header.retracted { 
+    padding: 20px 0; 
+}
+
+header nav ul {
+    display: flex;
+    gap: 60px;
+    list-style: none;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    transition: opacity 0.3s;
+}
+
+header nav ul li a:hover {
+    opacity: 0.6;
+}
+
+#dark-mode-toggle {
+    position: absolute;
+    right: 40px;
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px;
+    transition: opacity 0.3s;
+}
+
+#dark-mode-toggle:hover {
+    opacity: 0.6;
+}
+
+/* Grid de produtos 3x3 */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+.product {
+    text-align: center;
+}
+
+.product img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.price {
+    margin-top: 10px;
+    font-size: 0.75rem;
+}
+
+/* Footer e informações de contato */
+.contact-info {
+    text-align: center;
+    margin: 100px auto;
+    max-width: 600px;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+footer {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    text-align: center;
+    padding: 80px 20px;
+    transition: background-color 0.4s ease;
+}
+
+.footer-title { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 2.2rem; 
+    font-style: italic; 
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.footer-subtitle {
+    display: block; 
+    font-size: 2rem; 
+}
+
+.copyright {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    opacity: 0.6;
+}
